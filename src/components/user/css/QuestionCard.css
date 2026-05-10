@@ -1,0 +1,99 @@
+.question-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  animation: fadeSlide 0.4s ease;
+}
+.flag-btn{
+margin-top:15px;
+padding:8px 14px;
+border:none;
+border-radius:6px;
+background:#f59e0b;
+color:white;
+font-weight:500;
+cursor:pointer;
+transition:0.2s;
+}
+.question-card-labelWait{
+  cursor: pointer;
+}
+.flag-btn:hover{
+transform:scale(1.05);
+}
+
+.flag-btn.flagged{
+background:#ef4444;
+}@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-card p {
+  font-size: 18px;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.question-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.question-card li {
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.question-card li:hover {
+  background: #fee0e0;
+  transform: translateX(5px);
+}
+
+.question-card input[type="radio"] {
+  margin-right: 10px;
+}
+input[type="radio"]:checked + span{
+animation:pop 0.25s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(1)}
+50%{transform:scale(1.15)}
+100%{transform:scale(1)}
+}
+.option-row {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  transition: 0.2s;
+}
+
+.option-row:hover {
+  background: #eaeaea;
+}
+
+.option-row.selected {
+  background: #ffd0d0;
+  border: 1px solid #ff3333;
+}
+
+.option-row input {
+  margin-right: 10px;
+}

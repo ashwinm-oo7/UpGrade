@@ -1,0 +1,142 @@
+/* wrapper */
+.filterWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* input */
+.filterInput {
+  width: 140px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  font-size: 12px;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.filterInput:focus {
+  border-color: #6366f1;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* dropdown button */
+.filterBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.filterBtn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+/* dropdown panel */
+.filterDropdown {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 240px;
+
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  padding: 10px;
+  z-index: 9999;
+
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+/* animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* action buttons row */
+.filterActions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+
+.filterActions button {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterActions button:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+  color: #4f46e5;
+}
+
+/* list container */
+.filterList {
+  max-height: 117px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* checkbox item */
+.filterItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 6px 8px;
+  border-radius: 8px;
+
+  font-size: 12px;
+  color: #374151;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.filterItem:hover {
+  background: #f3f4f6;
+}
+
+/* checkbox styling */
+.filterItem input {
+  accent-color: #6366f1;
+  cursor: pointer;
+}
+
+/* empty state */
+.noData {
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  color: #9ca3af;
+}

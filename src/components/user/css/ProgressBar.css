@@ -1,0 +1,34 @@
+.progress-container {
+  position: relative;
+  background: #e5e7eb;
+  height: 22px;
+  border-radius: 50px;
+  margin: 10px;
+  /* overflow: hidden; */
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg,#fe4f4fa2,#fe0000);
+  border-radius: 50px;
+  transition: width 0.4s ease;
+  animation: glow 2s infinite alternate;
+  margin: 5px 0px;
+}
+
+@keyframes glow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.2); }
+}
+
+.progress-text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 22px;
+}

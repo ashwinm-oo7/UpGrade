@@ -1,0 +1,216 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 20px;
+  /* border-bottom: 1px solid rgba(0, 0, 0, 0.1); */
+  margin: 0px;
+  background: linear-gradient(180deg, #ffffff4d 0, #ffffff 40%, #fff0 60%, #ffffff), #fffdfd;
+
+    color: rgb(255, 0, 0);
+  /* --- STICKY MAGIC --- */
+  position: sticky;
+  top: 0;
+  /* left: 0; */
+  /* width: 100%; */
+  z-index: 1000;
+  /* box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); */
+}
+.app-title {
+  font-size: 30px;
+  font-weight: 950;
+  margin: 5px;
+}
+
+.nav-right {
+  display: flex;
+  gap: 10px;
+  margin-right: 10px;
+}
+.clickable-logo {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+}
+
+/* 🔥 Hover Effect */
+.clickable-logo:hover {
+  transform: scale(1.05);
+  text-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+}
+
+/* ✨ Underline Animation */
+.clickable-logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 3px;
+  transition: width 0.3s ease;
+}
+
+.clickable-logo:hover::after {
+  width: 100%;
+}
+/* Buttons */
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 600;
+  color: rgb(52, 52, 52);
+}
+.btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+  border-color: red;
+color:red;
+}
+
+.btn.blue {
+  background: #ff0000;
+  color: white;
+}
+
+/* .btn.light {
+  background: #e5e7eb;
+  color: black;
+} */
+/* HAMBURGER */
+.menu-icon ,.mobile-header{
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 999;
+}
+
+
+/* 📱 Mobile Responsive */
+/* ===== MOBILE DRAWER ===== */
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+    margin-right: 9px;
+  }
+
+  .nav-right {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 100%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+
+    /* 🔥 START HIDDEN */
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-right: 0px;
+    z-index: 1001;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+  }
+
+  /* 🔥 ACTIVE STATE */
+  .nav-right.active {
+    transform: translateX(0);
+  }
+
+  /* ===== HEADER INSIDE DRAWER ===== */
+  .mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #eee;
+  }
+
+  .mobile-header span {
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #535353;
+    margin: 5px;
+  }
+
+  .mobile-header span:hover {
+    transform: rotate(90deg);
+  }
+
+  /* ===== NAV ITEMS ===== */
+  .btn {
+    width: auto; /* reset desktop */
+  }
+
+  .nav-right .btn {
+    width: auto;
+    margin: 5px 10px;
+    padding: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  /* TOUCH FEEDBACK */
+  .nav-right .btn:active {
+    transform: scale(0.97);
+  }
+.mobile-header h2{
+  margin: 0px;
+}
+.app-title{
+  font-size: 22px;
+}
+  /* COLORS */
+  .btn.purple {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: white;
+  }
+
+  .btn.dark {
+    background: #0f172a;
+    color: white;
+  }
+
+  .btn.green {
+    background: #16a34a;
+    color: white;
+  }
+
+  .btn.light {
+    background: #a0a4a7;
+    color: #111;
+  }
+
+  .btn.blue {
+    background: #2563eb;
+    color: white;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 12px 16px;
+  }
+}

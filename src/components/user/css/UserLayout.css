@@ -1,0 +1,245 @@
+/* ===== ROOT LAYOUT ===== */
+.UserLayout-container {
+  display: flex;
+  height: 100vh;
+  background: #f8fafc;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.UserLayout-sidebar {
+  width: 240px;
+  background: rgb(255, 255, 255);
+  color: #242323;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+/* COLLAPSED DESKTOP */
+.UserLayout-container.collapsed .UserLayout-sidebar {
+  width: 75px;
+}
+
+/* HEADER */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.UserLayout-logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sidebar-header span {
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+}
+
+/* NAVIGATION */
+.UserLayout-sidebar nav {
+  flex: 1;
+  padding: 10px;
+}
+
+.UserLayout-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  text-decoration: none;
+  color: #474748;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.UserLayout-sidebar nav a:hover {
+  background: #f5adad;
+  color: #e90202;
+}
+
+.UserLayout-sidebar nav a.active {
+  background: #f6dada;
+  color: #e90202;
+}
+
+/* COLLAPSE TEXT */
+
+
+.UserLayout-container.collapsed span ,
+.UserLayout-container.collapsed strong {
+  display: none;
+}
+
+
+/* FOOTER */
+.sidebar-footer {
+  padding: 12px;
+}
+
+.sidebar-footer button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+/* ===== MAIN ===== */
+.UserLayout-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== TOPBAR ===== */
+.UserLayout-topbar {
+  height: 40px;
+  background:rgb(255, 0, 0);
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  margin: 5px;
+}
+
+/* HAMBURGER */
+.UserLayout-toggle {
+  background: #f1f5f9;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* USER */
+.UserLayout-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.UserLayout-user svg {
+  cursor: pointer;
+}
+
+/* ===== CONTENT ===== */
+.UserLayout-content {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+  /* SIDEBAR → DRAWER */
+  .UserLayout-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100%;
+    transform: translateX(-100%);
+    z-index: 1001;
+    box-shadow: 8px 0 30px rgba(0,0,0,0.25);
+  }
+
+  .UserLayout-sidebar.mobile-active {
+    transform: translateX(0);
+  }
+
+  /* SHOW CLOSE BUTTON */
+  .sidebar-header span {
+    display: block;
+  }
+
+  /* OVERLAY */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+    animation: fadeIn 0.25s ease;
+  }
+
+  /* TOPBAR */
+  .UserLayout-topbar {
+    height: 56px;
+    padding: 0 12px;
+  }
+
+  /* CONTENT */
+  .UserLayout-content {
+    padding: 1px;
+  }
+
+  /* DISABLE DESKTOP COLLAPSE */
+  .UserLayout-container.collapsed .UserLayout-sidebar {
+    width: 260px;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .UserLayout-topbar{
+    display: none;
+  }
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 35px;
+    background: #ffffffe8;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+  }
+
+  .mobile-bottom-nav a {
+    font-size: 20px;
+    color: #64748b;
+  }
+
+  .mobile-bottom-nav a.active {
+    color: #3b82f6;
+  }
+
+  .UserLayout-content {
+    padding-bottom: 70px;
+  }
+}

@@ -1,0 +1,59 @@
+.container {
+  max-width: 1000px;
+  margin: 5px;
+  padding: 5px;
+  font-family: "Poppins", sans-serif;
+}
+
+h2 {
+  text-align: center;
+  margin: 0px 0px 12px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.exam-layout{
+display:flex;
+gap:10px;
+align-items:flex-start;
+}
+
+.exam-main{
+flex:1;
+width: -webkit-fill-available;
+}
+
+.exam-sidebar{
+position:sticky;
+top:20px;
+}
+@media(max-width:900px){
+.palette {
+  width: -webkit-fill-available !important;
+  padding: 5px;
+}
+.palette h4{
+  margin: 10px;
+}
+.exam-layout{
+flex-direction:column;
+}
+.palette-grid {
+    display: grid !important;
+    grid-template-columns: repeat(9, 1fr) !important;
+    gap: 5px !important;
+}
+.palette-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 9px;
+}
+.exam-sidebar{
+position:static;
+width:100%;
+}
+
+.palette{
+width:100%;
+}
+
+}

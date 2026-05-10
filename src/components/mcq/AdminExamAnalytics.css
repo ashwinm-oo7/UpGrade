@@ -1,0 +1,231 @@
+.AdminExamAnalytics-container {
+  padding: 5px;
+  background: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.AdminExamAnalytics-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 5px;
+  color: rgb(72, 72, 72);
+}
+.AdminExamAnalytics-filters {
+  display: flex;
+  gap: 10px;
+  margin: 5px;
+}
+
+.AdminExamAnalytics-filters select {
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+/* Unified Base Styles */
+.AdminExamAnalytics-btn, 
+.admin-action-btn , /* Target the button specifically */
+.AdminExamAnalytics-filter-bar {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #e24a4a;
+    color: white;
+    font-weight: 600; 
+    cursor: pointer;
+    /* Combined transition for all modified properties */
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Interaction States */
+.AdminExamAnalytics-btn:hover,
+.AdminExamAnalytics-btn:focus,
+.admin-action-btn:hover,
+.admin-action-btn:focus {
+    background: #164a8a;
+    transform: translateY(-2px);
+    outline: none;
+    /* Optional: Add a subtle shadow to enhance the "lift" effect */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.AdminExamAnalytics-btn:not(:disabled):hover,
+.AdminExamAnalytics-btn:not(:disabled):focus,
+.admin-action-btn:not(:disabled):hover,
+.admin-action-btn:not(:disabled):focus {
+  background: #8a1616;
+  transform: translateY(-2px);
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+/* Active/Pressed State */
+.AdminExamAnalytics-btn:active,
+.admin-action-btn button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.AdminExamAnalytics-btn {
+  transition: all 0.2s ease;
+}
+.AdminExamAnalytics-filters select:hover{
+  border-color:#e24a4a;
+}
+
+
+.AdminExamAnalytics-filters select:focus{
+  border-color:#e24a4a;
+  outline:none;
+  box-shadow:0 0 4px rgba(74,144,226,0.3);
+}
+
+.AdminExamAnalytics-btn:disabled,
+.admin-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;        /* 🚫 no pointer */
+  background: #a0aec0;        /* muted color */
+  transform: none !important; /* ❌ no lift */
+  box-shadow: none !important;
+  pointer-events: none;       /* ❌ completely disables click */
+}
+.AdminExamAnalytics-tableWrapper {
+  background: white;
+  border-radius: 10px;
+  overflow: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin: 5px;
+    /* height: calc(100vh - 140px);  */
+  flex: 1;
+
+}
+
+.AdminExamAnalytics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.AdminExamAnalytics-table th,
+.AdminExamAnalytics-table td {
+  padding: 5px;
+  border-bottom: 1px solid #eee;
+}
+.AdminExamAnalytics-table thead th {
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+.AdminExamAnalytics-table th {
+    text-align: left;
+    padding: 6px;
+    font-size: 14px;
+    color: #555;
+}
+
+.AdminExamAnalytics-table tbody tr {
+    transition: 0.2s;
+}
+.AdminExamAnalytics-table tbody tr:hover{
+  background:#f3f7ff;
+  transform:scale(1.002);
+}
+
+.AdminExamAnalytics-table td {
+    padding: 10px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 12px;
+        color: #3a3535;
+    font-weight: 500;
+}
+
+
+
+.AdminExamAnalytics-viewBtn {
+  background: #f16363;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.AdminExamAnalytics-empty {
+  padding: 10px;
+  text-align: center;
+  color: gray;
+}
+
+/* =================== MOBILE ONLY (max-width: 768px) =================== */
+/* =================== MOBILE CARD LAYOUT (max-width: 768px) =================== */
+@media (max-width: 768px) {
+  /* Hide table headers */
+  .AdminExamAnalytics-table thead {
+    display: none;
+  }
+.AdminExamAnalytics-container{
+  padding: 0px;
+}
+.AdminExamAnalytics-btn  {
+    padding: 10px 15px;
+    font-size: 9px;
+    
+}
+.AdminExamAnalytics-title {
+font-size: 19px;
+}
+.AdminExamAnalytics-filters {
+  display: flex;
+  gap: 5px;
+  margin: 5px;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.AdminExamAnalytics-filters select{
+  font-size: 16px;
+  width: 106px;
+  margin-left: 5px;
+
+}
+
+  /* Table rows become cards */
+  .AdminExamAnalytics-table tbody tr {
+    display: block;
+    margin: 5px 5px;
+    padding: 5px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .AdminExamAnalytics-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border: none;
+    font-size: 12px;
+  }
+
+  /* Add labels to each cell */
+  .AdminExamAnalytics-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+    flex-basis: 45%;
+  }
+
+  .AdminExamAnalytics-table tbody td span {
+    flex-basis: 55%;
+    text-align: right;
+    font-weight: 500;
+    color: #3a3535;
+  }
+
+  /* Action button */
+  .AdminExamAnalytics-viewBtn {
+    display: block;
+    width: 100%;
+    /* margin-top: 8px; */
+    text-align: center;
+    font-size: 10px;
+    padding: 6px 0;
+  }
+}

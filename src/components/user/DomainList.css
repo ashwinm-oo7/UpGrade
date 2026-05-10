@@ -1,0 +1,121 @@
+/* Container */
+.domain-container {
+  padding: 5px;
+  background: white;
+}
+
+/* Title */
+.domain-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* 🔍 Search Box */
+.domain-search-box {
+  margin-bottom: 20px;
+}
+
+.domain-search-box input {
+  width: -webkit-fill-available;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+
+  transition: 0.3s;
+}
+
+.domain-search-box input:focus {
+  border-color: #4e54c8;
+  box-shadow: 0 0 8px rgba(78, 84, 200, 0.2);
+}
+
+/* Grid */
+.domain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Buttons */
+.domain-list li {
+  list-style: none;
+}
+
+.domain-list li button {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 12px;
+
+  border: 1px solid #c84e4e;
+  background: linear-gradient(135deg, #ffffff, #f3f4ff);
+  color: #c84e4e;
+
+  cursor: pointer;
+  font-weight: 600;
+  min-width: 180px;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.domain-list li button:hover {
+  background: linear-gradient(135deg, #c84e4e, #fb8f8f);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(78, 84, 200, 0.25);
+}
+
+/* Empty state */
+.no-result {
+  color: #999;
+  margin-top: 10px;
+}
+
+/* =========================
+   📱 MOBILE ONLY
+========================= */
+@media (max-width: 768px) {
+
+  .domain-container {
+    padding: 12px;
+  }
+
+  .domain-title {
+    text-align: center;
+    font-size: 20px;
+  }
+
+  /* 🔥 FULL WIDTH BUTTONS */
+  .domain-list {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .domain-list li button {
+    width: -webkit-fill-available;
+    min-width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 14px;
+    /* 💎 glass feel */
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: white;
+
+    box-shadow: 0 6px 18px rgba(78, 84, 200, 0.25);
+  }
+
+  .domain-list li button:active {
+    transform: scale(0.97);
+  }
+
+  /* Search spacing */
+  .domain-search-box input {
+    padding: 14px;
+    font-size: 15px;
+  }
+}

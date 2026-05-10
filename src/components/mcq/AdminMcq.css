@@ -1,0 +1,663 @@
+.export-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.export-section select,
+.export-section input {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.export-section button {
+  background: #22c55e;
+  color: white;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.export-section button:hover {
+  background: #16a34a;
+}
+/* ------------------- General Page ------------------- */
+.admin-mcq-page {
+  background-color: white;
+  min-height: 100vh;
+  padding: 5px 5px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.adminmcq-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+  margin: 5px;
+  text-align: center;
+}
+
+/* ------------------- Domain Selector ------------------- */
+.domain-selector {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 25px;
+}
+
+.domain-selector label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.domain-selector input.domain-search {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+.domain-selector select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+.radio-options {
+    gap: 15px;
+    display: flex;
+}
+/* ------------------- Cards ------------------- */
+.create-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 10px 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+
+.create-card:hover {
+  transform: translateY(-2px);
+}
+
+.create-card-h2 {
+  font-size: 20px !important;
+  margin:  5px !important;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 120px;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.form-group textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background-color: #1e90ff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #0c7cd5;
+}
+
+/* ------------------- Levels ------------------- */
+.level-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2c3e50;
+  align-items:'center' ;
+  cursor: pointer;
+}
+.delete-level-btn {
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-level-btn:hover {
+  background: #d9363e;
+}
+.delete-level-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.bulk-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  align-items: center;
+    gap: 15px;
+
+}
+
+.bulk-delete-btn {
+  background: #ff4d4f;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bulk-delete-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.selected-card {
+  border: 2px solid #1890ff;
+  background-color: #e6f7ff;
+  transition: 0.2s;
+}
+
+
+
+.bulk-actions label {
+  font-size: 14px;
+}
+
+
+
+
+/* ------------------- MCQ Cards ------------------- */
+.mcq-card {
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-left: 5px solid #1e90ff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: transform 0.15s ease;
+}
+
+.mcq-card:hover {
+    transform: translateY(-2px);
+  background-color: #eef5ff;
+}
+
+.mcq-card .question {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.mcq-card .options {
+  list-style: none;
+  padding-left: 15px;
+  margin-bottom: 8px;
+}
+
+.mcq-card .options li {
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.correct {
+  color: #27ae60;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.explanation {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* ------------------- Buttons ------------------- */
+.mcq-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.edit-btn {
+  background-color: #f39c12;
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background-color: #e67e22;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+/* ------------------- Loading Text ------------------- */
+.loading-text {
+  text-align: center;
+  font-size: 16px;
+  color: #888;
+}
+/* ------------------- Responsive ------------------- */
+
+.mcq-search {
+  width: -webkit-fill-available;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* progress bar */
+.level-progress {
+  height: 6px;
+  background: #e6ecf2;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.level-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1e90ff, #00c6ff);
+}
+
+
+
+/* ------------------- Container for AI Generator and File Upload ------------------- */
+.top-right-container {
+  position: static;
+  top: 20px;
+  right: 20px;
+  width: -webkit-fill-available;
+  padding: 5px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+/* Header Styling */
+.top-right-container .header {
+  font-size: 18px;
+  color: #333;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* ------------------- AI Generator ------------------- */
+.ai-generator {
+  display: flex;
+  gap: 10px;  /* Gap between elements */
+  flex-wrap: wrap;  /* Allows wrapping when needed */
+  width: 100%;
+}
+
+/* ------------------- Input Container ------------------- */
+.input-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: nowrap; /* Prevent wrapping for this container */
+  font-size: 10px;
+}
+
+.input-container input {
+  padding: 5px 5px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.input-container input:first-child {
+  flex: 5;  /* Topic input takes 50% */
+}
+
+.input-container input:nth-child(2) {
+  flex: 1;  /* Count input takes 10% */
+}
+
+.input-container button {
+  flex: 2;  /* Button takes 20% */
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  background-color: #1e90ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.input-container button:hover {
+  background-color: #0c7cd5;
+  transform: translateY(-3px);
+}
+
+.input-container button:active {
+  transform: translateY(1px); /* Slight press effect */
+}
+
+/* ------------------- Custom File Input ------------------- */
+.custom-file-input {
+  position: relative;
+  display: inline-block;
+  width: 20%;  /* Takes 20% of the width */
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.custom-file-input input[type="file"] {
+  font-size: 100px;
+  opacity: 0;  /* Hide default file input */
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.custom-file-input label {
+  display: grid;
+  width: 100%;
+  padding: 8px 8px;
+  background-color: #1e90ff;
+  color: white;
+  border-radius: 6px;
+  border: 1px solid #1e90ff;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 10px;
+}
+
+.custom-file-input label:hover {
+  background-color: #0c7cd5;
+  transform: scale(1.05);
+}
+
+.custom-file-input input[type="file"]:focus + label {
+  outline: none;
+}
+
+.custom-file-input input[type="file"]:disabled + label {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* File Name Display */
+.custom-file-input .file-name {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #555;
+  text-align: center;
+  font-style: italic;
+  display: none; /* Initially hidden */
+}
+
+/* Show file name after file selection */
+.custom-file-input input[type="file"]:not(:empty) + label + .file-name {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  padding-top: 5px;
+  font-style: normal;
+  text-align: center;
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+.export-section select, .export-section input {
+    padding: 5px 5px;
+    border-radius: 10px;
+    width: 109px;
+    font-size: 11px;
+}
+.export-section button {
+    padding: 5px 8px;
+    font-size: 10px;
+}
+
+  /* Page padding */
+  .admin-mcq-page {
+    padding: 5px 5px;
+  }
+.options {
+    padding-left: 1px !important;
+    margin: 6px;
+}
+  .adminmcq-container {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* Title */
+  .page-title {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  /* -------- TOP CONTAINER -------- */
+  .top-right-container {
+    padding: 5px;
+    gap: 5px;
+  }
+
+  /* Stack inputs vertically */
+  .input-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .input-container input,
+  .input-container button {
+    width: -webkit-fill-available;
+    font-size: 10px;
+  }
+
+  .input-container button {
+    padding: 5px;
+  }
+
+  /* -------- DOMAIN SELECTOR -------- */
+  .domain-selector {
+    gap: 8px;
+  }
+
+  .domain-selector input,
+  .domain-selector select {
+    width: -webkit-fill-available;
+    font-size: 10px;
+  }
+.create-card-h2 {
+    font-size: 15px !important;
+}
+  /* -------- FORM -------- */
+  .form-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+.form-group label{
+  font-size: 12px;
+}
+  .form-group {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: -webkit-fill-available;
+    font-size: 10px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 7px;
+    border-radius:30px
+  }
+.level-header {
+font-size: 14px;
+}
+.levelmcq-length{
+  justify-content: space-between;
+}
+.delete-level-btn{
+  font-size: 8px;
+  padding: 5px 5px;
+}
+.mcq-search {
+font-size: 8px;
+}
+.bulk-actions label {
+    font-size: 10px;
+}
+  /* -------- LEVEL CARD -------- */
+  .level-card {
+    padding: 5px;
+    width: -webkit-fill-available;
+  }
+.levelmcq-timelimit{
+  margin: 5px;
+  font-size: 9px;
+  color: rgb(228, 68, 68);
+}
+  .level-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .explanation {
+    font-size: 11px !important;
+    color: #555 !important;
+    margin: 5px !important; 
+    padding: 0px !important;
+}
+
+  /* -------- BULK ACTIONS -------- */
+  .bulk-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .bulk-delete-btn {
+    width: -webkit-fill-available;
+    margin: 0px 50px;
+  }
+.selection-info{
+  margin: 2px;
+}
+
+  /* -------- MCQ CARD -------- */
+  .mcq-card {
+    padding: 5px;
+  }
+
+  .mcq-card .question {
+    font-size: 12px;
+    margin: 5px 0px 5px 5px;
+  }
+
+  .mcq-card .options li {
+    font-size: 10px;
+  }
+
+  /* Buttons stack */
+  .mcq-actions {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    width: 100px;
+    padding: 6px;
+    font-size: 8px;
+    display: block;
+  }
+
+  /* -------- SEARCH -------- */
+  .mcq-search {
+    width: -webkit-fill-available;
+  }
+
+  /* -------- RADIO OPTIONS -------- */
+  .radio-options {
+  flex-direction: row;
+  gap: 5px;
+  justify-content: space-between;
+  text-align: center;
+  align-items: center;
+  }
+}

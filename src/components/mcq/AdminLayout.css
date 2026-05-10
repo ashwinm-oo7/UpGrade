@@ -1,0 +1,322 @@
+/* ROOT */
+.AdminLayout-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f4f6;
+}
+
+/* OVERLAY */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+}
+
+/* SIDEBAR */
+.AdminLayout-sidebar {
+    width: 240px;
+    height: 100vh;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    /* Glass / mirror white theme */
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+    /* Premium shadow */
+    box-shadow:
+        0 8px 32px rgba(255, 255, 255, 0.25),
+        0 4px 18px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+/* COLLAPSED */
+.AdminLayout-sidebar.collapsed {
+  width: 70px;
+}
+
+.AdminLayout-sidebar.collapsed span ,
+.AdminLayout-sidebar.collapsed strong {
+
+  display: none;
+}
+
+/* HEADER */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px;
+  font-weight: bold;
+}
+
+.sidebar-header span {
+  display: none;
+  cursor: pointer;
+}
+
+/* NAV */
+.AdminLayout-sidebar nav {
+  flex: 1;
+  padding: 10px;
+}
+
+.AdminLayout-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #353637;
+  text-decoration: none;
+  transition: 0.2s;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.AdminLayout-sidebar nav a:hover {
+  background: #f5adad;
+}
+
+.AdminLayout-sidebar nav a.active {
+  background: #f6dada;
+  color:#e90202;
+}
+
+
+/* MAIN */
+.AdminLayout-main {
+  /* margin-left: 240px;    */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;        /* ✅ FIX HEIGHT */
+    min-width: 0;   /* 🔥 VERY IMPORTANT FIX */
+
+}
+
+/* TOPBAR */
+.AdminLayout-topbar {
+  height: 40px;
+  background: rgb(255, 0, 0);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  margin: 0px 5px;
+}
+
+/* ICON BUTTON */
+
+/* TOPBAR LAYOUT */
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+
+/* NOTIFICATIONS */
+.notification-wrapper {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 280px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.dropdown-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item.unread {
+  background: #e0e7ff;
+  font-weight: bold;
+}
+
+.empty {
+  padding: 15px;
+  text-align: center;
+}
+
+/* CONTENT */
+.AdminLayout-content {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+    overflow-x: hidden;
+
+}
+
+/* DARK MODE */
+.AdminLayout-container.dark {
+  background: #111827;
+  color: white;
+}
+
+.AdminLayout-container.dark .AdminLayout-topbar {
+  background: #1f2937;
+}
+
+/* MOBILE VISIBILITY HELPERS */
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: inline-flex;
+  padding: 8px 10px;
+  font-size: 20px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* MOBILE NAV BAR */
+.mobile-bottom-nav {
+  display: none;
+}
+.sidebar-header h2{
+  color: rgb(70, 70, 70);
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  font-weight: 800;
+  font-size: 18px;
+}
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+.AdminLayout-topbar{
+display: none;
+}
+.AdminLayout-container {
+margin-bottom: a0px;
+}
+  .AdminLayout-main {
+    margin-left: 0;   /* ✅ RESET for mobile */
+  }
+
+.AdminLayout-content{
+  padding: 0px;
+}
+
+  /* SHOW MOBILE BTN */
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  /* SIDEBAR → DRAWER */
+  .AdminLayout-sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    height: 100%;
+    z-index: 1000;
+  }
+
+  .AdminLayout-sidebar.mobile-open {
+    left: 0;
+  }
+
+  .sidebar-header span {
+    display: block;
+  }
+
+  /* CONTENT PADDING FOR BOTTOM NAV */
+  .AdminLayout-content {
+    padding-bottom: 0px;
+    margin-bottom: 45px;
+  }
+
+  /* 🔥 BOTTOM NAV */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35px;
+    background: #ffffffe8;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: #555;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-bottom-nav svg {
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+
+  /* ACTIVE TAB */
+  .mobile-bottom-nav a.active {
+    color: #f16363;
+    font-weight: 600;
+  }
+
+  /* LOGOUT COLOR */
+  .mobile-bottom-nav button {
+    color: #ef4444;
+  }
+
+  /* SMOOTH TOUCH */
+  .mobile-bottom-nav a:active,
+  .mobile-bottom-nav button:active {
+    transform: scale(0.95);
+  }
+}
